@@ -7,13 +7,13 @@ const STORE_CONFIG = {
 
   // ⚠️ Must change before launch: WhatsApp number in international format
   // with no + and no spaces, e.g. 201012345678
-  whatsappNumber: "201XXXXXXXXX",
+  whatsappNumber: "201125890190",
 
   // ⚠️ Must change: the InstaPay account that receives the deposit
-  instapayHandle: "username@instapay",
+  instapayHandle: "01125890190",
 
   // ⚠️ Must change: mobile wallet number (Vodafone Cash / Orange Cash / e& Cash)
-  walletNumber: "01XXXXXXXXX",
+  walletNumber: "01125890190",
 
   // Required deposit percent at order time (of the products total, excluding shipping)
   depositPercent: 50,
