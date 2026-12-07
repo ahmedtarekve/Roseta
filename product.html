@@ -87,10 +87,13 @@
   document.title = "Roseta | " + p.name;
   document.getElementById("crumbName").textContent = p.name;
 
-  let selColor = p.colors[0];
-  let selSize = p.sizes[0]; // default: the first (smaller) size
+  const hasPrice = p.price != null;
+  const hasColors = !!(p.colors && p.colors.length);
+  const hasSizes = !!(p.sizes && p.sizes.length);
+  let selColor = hasColors ? p.colors[0] : null;
+  let selSize = hasSizes ? p.sizes[0] : null; // default: the first (smaller) size
   let qty = 1;
-  const unitPrice = () => (selSize.price != null ? selSize.price : p.price + (selSize.delta || 0));
+  const unitPrice = () => (!hasSizes ? p.price : (selSize.price != null ? selSize.price : p.price + (selSize.delta || 0)));
 
   const area = document.getElementById("productArea");
   const imgs = (p.images && p.images.length) ? p.images.slice() : [p.image];
@@ -108,21 +111,24 @@
         <span class="pd-cat">Handmade natural candle 🌿</span>
         <h1>${p.name}</h1>
         <p class="pd-short">${p.short}</p>
-        <div class="pd-price" id="pdPrice">${money(unitPrice() * qty)}</div>
-        <div class="pd-deposit-note">💳 Only a ${STORE_CONFIG.depositPercent}% deposit now, the rest in cash on delivery</div>
+        ${hasPrice
+          ? `<div class="pd-price" id="pdPrice">${money(unitPrice() * qty)}</div>
+        <div class="pd-deposit-note">💳 Only a ${STORE_CONFIG.depositPercent}% deposit now, the rest in cash on delivery</div>`
+          : `<div class="pd-price pd-price-tbc" id="pdPrice">${p.priceNote || "Price to be confirmed"}</div>
+        <div class="pd-price-ar">${p.priceNoteAr || ""}</div>`}
 
-        <span class="opt-label">Choose a color: <small id="colorVal">${selColor}</small></span>
+        ${hasColors ? `<span class="opt-label">Choose a color: <small id="colorVal">${selColor}</small></span>
         <div class="swatches" id="swatches">
           ${p.colors.map(c => `<button class="swatch ${c===selColor?'active':''}" data-color="${c}">${c}</button>`).join("")}
-        </div>
+        </div>` : ""}
 
-        <span class="opt-label">Choose a size:</span>
+        ${hasSizes ? `<span class="opt-label">Choose a size:</span>
         <div class="sizes" id="sizes">
           ${p.sizes.map(s => `
             <button class="size-pill ${s.label===selSize.label?'active':''}" data-size="${s.label}">
               <strong>${s.label}</strong><span>${money(s.price != null ? s.price : p.price + (s.delta || 0))}</span>
             </button>`).join("")}
-        </div>
+        </div>` : ""}
 
         <div class="qty-row">
           <span class="opt-label" style="margin:0;">Quantity:</span>
@@ -134,7 +140,7 @@
         </div>
 
         <div class="pd-actions">
-          <button class="btn" id="addBtn">Add to Cart 🛍️</button>
+          ${hasPrice ? `<button class="btn" id="addBtn">Add to Cart 🛍️</button>` : `<button class="btn" id="addBtn" disabled>Price coming soon</button>`}
           <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener">Order on WhatsApp 💬</a>
         </div>
 
@@ -167,8 +173,10 @@
     });
     area.querySelector("#qMinus").onclick = () => { qty = Math.max(1, qty - 1); render(); };
     area.querySelector("#qPlus").onclick = () => { qty = Math.min(20, qty + 1); render(); };
-    area.querySelector("#waBtn").href = waLink(`Hello Roseta 🌸 I would like to order: ${p.name} — color ${selColor} — size ${selSize.label} — qty ${qty} (${money(unitPrice() * qty)})`);
+    const orderBits = [p.name, selColor ? `color ${selColor}` : null, selSize ? `size ${selSize.label}` : null, `qty ${qty}`, hasPrice ? money(unitPrice() * qty) : null].filter(Boolean).join(" — ");
+    area.querySelector("#waBtn").href = waLink(`Hello Roseta 🌸 I would like to order: ${orderBits}`);
     area.querySelector("#addBtn").onclick = () => {
+      if (!hasPrice) return;
       addToCart({ id: p.id, name: p.name, color: selColor, size: selSize.label, qty, price: unitPrice(), image: p.image });
       const btn = area.querySelector("#addBtn");
       btn.textContent = "✅ Added to cart!";

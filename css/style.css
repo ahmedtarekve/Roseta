@@ -515,3 +515,8 @@ body.lb-open { overflow: hidden; }
 @media (min-width: 640px) {
   .dash-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Products whose price has not been set yet */
+.pd-price-tbc { font-size: 26px; letter-spacing: .2px; color: #8a6b4f; }
+.pd-price-ar { font-size: 15px; color: #9b8a7d; margin: -4px 0 10px; direction: rtl; text-align: left; }
+.btn[disabled] { opacity: .55; cursor: default; pointer-events: none; }
