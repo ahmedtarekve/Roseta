@@ -19,7 +19,7 @@ const PRODUCTS = [
       { label: "150g", price: 300 },
       { label: "200g", price: 400 },
     ],
-    image: "images/products/rose-garden-01.jpg",
+    image: "images/products/rose-garden-main.jpg",
     images: [
       "images/products/rose-garden-01.jpg",
       "images/products/rose-garden-02.jpg",
@@ -58,7 +58,7 @@ const PRODUCTS = [
       { label: "150g", price: 300 },
       { label: "200g", price: 400 },
     ],
-    image: "images/products/name-jar-01.jpg",
+    image: "images/products/name-jar-main.jpg",
     images: [
       "images/products/name-jar-01.jpg",
       "images/products/name-jar-02.jpg",
@@ -90,7 +90,7 @@ const PRODUCTS = [
       { label: "150g", price: 300 },
       { label: "200g", price: 400 },
     ],
-    image: "images/products/heart-bubbles-01.jpg",
+    image: "images/products/heart-bubbles-main.jpg",
     images: [
       "images/products/heart-bubbles-01.jpg",
       "images/products/heart-bubbles-02.jpg",
@@ -133,7 +133,7 @@ const PRODUCTS = [
       { label: "150g", price: 300 },
       { label: "200g", price: 400 },
     ],
-    image: "images/products/glitter-roses-01.jpg",
+    image: "images/products/glitter-roses-main.jpg",
     images: [
       "images/products/glitter-roses-01.jpg",
       "images/products/glitter-roses-02.jpg",
@@ -162,7 +162,7 @@ const PRODUCTS = [
       { label: "150g", price: 300 },
       { label: "200g", price: 400 },
     ],
-    image: "images/products/classic-jar-01.jpg",
+    image: "images/products/classic-jar-main.jpg",
     images: [
       "images/products/classic-jar-01.jpg",
       "images/products/classic-jar-02.jpg",
@@ -191,7 +191,7 @@ const PRODUCTS = [
       { label: "150g", price: 300 },
       { label: "200g", price: 400 },
     ],
-    image: "images/products/green-roses-01.jpg",
+    image: "images/products/green-roses-main.jpg",
     images: [
       "images/products/green-roses-01.jpg",
       "images/products/green-roses-02.jpg",
@@ -212,7 +212,7 @@ const PRODUCTS = [
     priceNoteAr: "\u0627\u0644\u0633\u0639\u0631 \u064a\u064f\u062d\u062f\u064e\u0651\u062f \u0642\u0631\u064a\u0628\u064b\u0627",
     colors: [],
     sizes: [],
-    image: "images/products/wax-melts-01.jpg",
+    image: "images/products/wax-melts-main.jpg",
     images: [
       "images/products/wax-melts-01.jpg",
       "images/products/wax-melts-02.jpg",
@@ -245,7 +245,7 @@ const PRODUCTS = [
     priceNoteAr: "\u0627\u0644\u0633\u0639\u0631 \u064a\u064f\u062d\u062f\u064e\u0651\u062f \u0642\u0631\u064a\u0628\u064b\u0627",
     colors: [],
     sizes: [],
-    image: "images/products/glitter-cup-01.jpg",
+    image: "images/products/glitter-cup-main.jpg",
     images: [
       "images/products/glitter-cup-01.jpg",
       "images/products/glitter-cup-02.jpg",
@@ -290,7 +290,7 @@ const PRODUCTS = [
     priceNoteAr: "\u0627\u0644\u0633\u0639\u0631 \u064a\u064f\u062d\u062f\u064e\u0651\u062f \u0642\u0631\u064a\u0628\u064b\u0627",
     colors: [],
     sizes: [],
-    image: "images/products/bubble-candle-01.jpg",
+    image: "images/products/bubble-candle-main.jpg",
     images: [
       "images/products/bubble-candle-01.jpg",
       "images/products/bubble-candle-02.jpg",
@@ -336,7 +336,7 @@ const PRODUCTS = [
     priceNoteAr: "\u0627\u0644\u0633\u0639\u0631 \u064a\u064f\u062d\u062f\u064e\u0651\u062f \u0642\u0631\u064a\u0628\u064b\u0627",
     colors: [],
     sizes: [],
-    image: "images/products/heart-cup-01.jpg",
+    image: "images/products/heart-cup-main.jpg",
     images: [
       "images/products/heart-cup-01.jpg",
       "images/products/heart-cup-02.jpg",
@@ -363,7 +363,7 @@ const PRODUCTS = [
     priceNoteAr: "\u0627\u0644\u0633\u0639\u0631 \u064a\u064f\u062d\u062f\u064e\u0651\u062f \u0642\u0631\u064a\u0628\u064b\u0627",
     colors: [],
     sizes: [],
-    image: "images/products/confetti-cup-01.jpg",
+    image: "images/products/confetti-cup-main.jpg",
     images: [
       "images/products/confetti-cup-01.jpg",
       "images/products/confetti-cup-02.jpg",
@@ -381,7 +381,7 @@ const PRODUCTS = [
     priceNoteAr: "\u0627\u0644\u0633\u0639\u0631 \u064a\u064f\u062d\u062f\u064e\u0651\u062f \u0642\u0631\u064a\u0628\u064b\u0627",
     colors: [],
     sizes: [],
-    image: "images/products/wax-ornaments-01.jpg",
+    image: "images/products/wax-ornaments-main.jpg",
     images: [
       "images/products/wax-ornaments-01.jpg",
       "images/products/wax-ornaments-02.jpg",
@@ -449,7 +449,7 @@ const PRODUCTS = [
     priceNoteAr: "\u0627\u0644\u0633\u0639\u0631 \u064a\u064f\u062d\u062f\u064e\u0651\u062f \u0642\u0631\u064a\u0628\u064b\u0627",
     colors: [],
     sizes: [],
-    image: "images/products/rose-melt-01.jpg",
+    image: "images/products/rose-melt-main.jpg",
     images: [
       "images/products/rose-melt-01.jpg",
       "images/products/rose-melt-02.jpg",
@@ -470,7 +470,7 @@ const PRODUCTS = [
     priceNoteAr: "\u0627\u0644\u0633\u0639\u0631 \u064a\u064f\u062d\u062f\u064e\u0651\u062f \u0642\u0631\u064a\u0628\u064b\u0627",
     colors: [],
     sizes: [],
-    image: "images/products/flower-candle-01.jpg",
+    image: "images/products/flower-candle-main.jpg",
     images: [
       "images/products/flower-candle-01.jpg",
       "images/products/flower-candle-02.jpg",
@@ -488,7 +488,7 @@ const PRODUCTS = [
     priceNoteAr: "\u0627\u0644\u0633\u0639\u0631 \u064a\u064f\u062d\u062f\u064e\u0651\u062f \u0642\u0631\u064a\u0628\u064b\u0627",
     colors: [],
     sizes: [],
-    image: "images/products/bottle-candle-01.jpg",
+    image: "images/products/bottle-candle-main.jpg",
     images: [
       "images/products/bottle-candle-01.jpg",
       "images/products/bottle-candle-02.jpg",

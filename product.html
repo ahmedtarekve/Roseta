@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -79,7 +79,7 @@
 
 <script src="js/config.js"></script>
 <script src="js/shipping.js"></script>
-<script src="js/products.js"></script>
+<script src="js/products.js?v=3"></script>
 <script src="js/store.js"></script>
 <script>
   const params = new URLSearchParams(location.search);
@@ -96,16 +96,17 @@
   const unitPrice = () => (!hasSizes ? p.price : (selSize.price != null ? selSize.price : p.price + (selSize.delta || 0)));
 
   const area = document.getElementById("productArea");
-  const imgs = (p.images && p.images.length) ? p.images.slice() : [p.image];
-  let curIdx = 0;
+  const thumbs = (p.images && p.images.length) ? p.images.slice() : [];
+  const viewer = [p.image].concat(thumbs.filter(src => src !== p.image));
+  let curIdx = 0; // 0 = the studio main photo
   function render() {
     area.innerHTML = `
       <div class="pd-media">
         <button type="button" class="pd-img" id="pdMainBtn" aria-label="Enlarge photo">
-          <img src="${imgs[0]}" alt="${p.name}" id="pdMainImg">
+          <img src="${viewer[curIdx]}" alt="${p.name}" id="pdMainImg">
           <span class="pd-zoom">🔍</span>
         </button>
-        ${imgs.length > 1 ? `<div class="pd-thumbs" id="pdThumbs">${imgs.map((src, i) => `<button type="button" class="pd-thumb${i===0?' active':''}" data-src="${src}" aria-label="Photo ${i+1}"><img src="${src}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+        ${thumbs.length > 1 ? `<div class="pd-thumbs" id="pdThumbs">${thumbs.map((src, i) => `<button type="button" class="pd-thumb${src===viewer[curIdx]?' active':''}" data-src="${src}" aria-label="Photo ${i+1}"><img src="${src}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
       </div>
       <div class="pd-info">
         <span class="pd-cat">Handmade natural candle 🌿</span>
@@ -163,7 +164,7 @@
     // Wire up events
     const mainImg = area.querySelector("#pdMainImg");
     area.querySelectorAll(".pd-thumb").forEach((b, i) => b.onclick = () => {
-      curIdx = i; mainImg.src = b.dataset.src;
+      curIdx = Math.max(0, viewer.indexOf(b.dataset.src)); mainImg.src = viewer[curIdx];
       area.querySelectorAll(".pd-thumb").forEach(x => x.classList.toggle("active", x === b));
     });
     area.querySelector("#pdMainBtn").onclick = () => openLightbox(curIdx);
@@ -190,8 +191,8 @@
   const lbImg = document.getElementById("lbImg");
   let lbIndex = 0;
   function showLb(i) {
-    lbIndex = (i + imgs.length) % imgs.length;
-    lbImg.src = imgs[lbIndex];
+    lbIndex = (i + viewer.length) % viewer.length;
+    lbImg.src = viewer[lbIndex];
   }
   function openLightbox(i) {
     showLb(i);
@@ -221,7 +222,7 @@
         <h3>${x.name}</h3>
         <p class="p-short">${x.short}</p>
         <div class="p-row">
-          <span class="p-price">${money(x.price)}</span>
+          <span class="p-price">${x.price != null ? money(x.price) : (x.priceNote || "Price to be confirmed")}</span>
           <a class="p-link" href="product.html?id=${x.id}">Order now</a>
         </div>
       </div>
