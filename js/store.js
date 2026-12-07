@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ---------- Preview mode: ?demo=1 seeds demo items into an empty cart ---------- */
 if (new URLSearchParams(location.search).get("demo") === "1" && getCart().length === 0) {
   saveCart([
-    { id: "rose-garden", name: "Rose Garden Candle", color: "Pink", size: "Medium", qty: 1, price: 300, image: "images/rose-field.jpg" },
-    { id: "heart-bubbles", name: "Pink Hearts Candle", color: "Pink", size: "Small", qty: 2, price: 250, image: "images/heart.jpg" },
+    { id: "rose-garden", name: "Rose Garden Candle", color: "Pink", size: "150g", qty: 1, price: 300, image: "images/rose-field.jpg" },
+    { id: "heart-bubbles", name: "Pink Hearts Candle", color: "Pink", size: "200g", qty: 2, price: 400, image: "images/heart.jpg" },
   ]);
 }

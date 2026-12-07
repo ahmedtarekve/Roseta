@@ -19,7 +19,7 @@ const STORE_CONFIG = {
   depositPercent: 50,
 
   // Approximate delivery time shown to the customer
-  deliveryTime: "2 to 5 business days",
+  deliveryTime: "5 to 7 days",
 
   social: {
     instagram: "https://www.instagram.com/roseta_eg",
@@ -30,4 +30,9 @@ const STORE_CONFIG = {
   // Optional: if you want an email with every order, create a free account at
   // web3forms.com and put the key here. Leave it empty if you don't want it.
   web3formsKey: "",
+
+  // Order log (Google Sheet + email notification).
+  // Paste the Apps Script web app URL here (it ends with /exec).
+  // While this is empty the site sends nothing extra and works exactly as before.
+  ordersEndpoint: "https://script.google.com/macros/s/AKfycbw_hrn6dFQkuCxPY03dBhlayNLg2izRbAcIN2J5CFN-rs_-zrgyN26m9ozSC10XDB9pag/exec",
 };

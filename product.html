@@ -81,9 +81,9 @@
   document.getElementById("crumbName").textContent = p.name;
 
   let selColor = p.colors[0];
-  let selSize = p.sizes[Math.min(1, p.sizes.length - 1)]; // default: Medium
+  let selSize = p.sizes[0]; // default: the first (smaller) size
   let qty = 1;
-  const unitPrice = () => p.price + selSize.delta;
+  const unitPrice = () => (selSize.price != null ? selSize.price : p.price + (selSize.delta || 0));
 
   const area = document.getElementById("productArea");
   function render() {
@@ -105,7 +105,7 @@
         <div class="sizes" id="sizes">
           ${p.sizes.map(s => `
             <button class="size-pill ${s.label===selSize.label?'active':''}" data-size="${s.label}">
-              <strong>${s.label}</strong><span>${money(p.price + s.delta)}</span>
+              <strong>${s.label}</strong><span>${money(s.price != null ? s.price : p.price + (s.delta || 0))}</span>
             </button>`).join("")}
         </div>
 
