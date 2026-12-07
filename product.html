@@ -70,6 +70,13 @@
   <a href="cart.html"><span class="mb-ic">🛍️</span><span>Cart</span><b data-cart-count>0</b></a>
 </nav>
 
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button type="button" class="lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <img id="lbImg" alt="">
+  <button type="button" class="lb-next" id="lbNext" aria-label="Next photo">›</button>
+</div>
+
 <script src="js/config.js"></script>
 <script src="js/shipping.js"></script>
 <script src="js/products.js"></script>
@@ -86,9 +93,17 @@
   const unitPrice = () => (selSize.price != null ? selSize.price : p.price + (selSize.delta || 0));
 
   const area = document.getElementById("productArea");
+  const imgs = (p.images && p.images.length) ? p.images.slice() : [p.image];
+  let curIdx = 0;
   function render() {
     area.innerHTML = `
-      <div class="pd-img"><img src="${p.image}" alt="${p.name}"></div>
+      <div class="pd-media">
+        <button type="button" class="pd-img" id="pdMainBtn" aria-label="Enlarge photo">
+          <img src="${imgs[0]}" alt="${p.name}" id="pdMainImg">
+          <span class="pd-zoom">🔍</span>
+        </button>
+        ${imgs.length > 1 ? `<div class="pd-thumbs" id="pdThumbs">${imgs.map((src, i) => `<button type="button" class="pd-thumb${i===0?' active':''}" data-src="${src}" aria-label="Photo ${i+1}"><img src="${src}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+      </div>
       <div class="pd-info">
         <span class="pd-cat">Handmade natural candle 🌿</span>
         <h1>${p.name}</h1>
@@ -140,6 +155,12 @@
       </div>`;
 
     // Wire up events
+    const mainImg = area.querySelector("#pdMainImg");
+    area.querySelectorAll(".pd-thumb").forEach((b, i) => b.onclick = () => {
+      curIdx = i; mainImg.src = b.dataset.src;
+      area.querySelectorAll(".pd-thumb").forEach(x => x.classList.toggle("active", x === b));
+    });
+    area.querySelector("#pdMainBtn").onclick = () => openLightbox(curIdx);
     area.querySelectorAll(".swatch").forEach(b => b.onclick = () => { selColor = b.dataset.color; render(); });
     area.querySelectorAll(".size-pill").forEach(b => b.onclick = () => {
       selSize = p.sizes.find(s => s.label === b.dataset.size); render();
@@ -155,6 +176,34 @@
     };
   }
   render();
+
+  // Photo lightbox
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  let lbIndex = 0;
+  function showLb(i) {
+    lbIndex = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[lbIndex];
+  }
+  function openLightbox(i) {
+    showLb(i);
+    lb.classList.add("open");
+    document.body.classList.add("lb-open");
+  }
+  function closeLightbox() {
+    lb.classList.remove("open");
+    document.body.classList.remove("lb-open");
+  }
+  document.getElementById("lbClose").onclick = closeLightbox;
+  document.getElementById("lbPrev").onclick = (e) => { e.stopPropagation(); showLb(lbIndex - 1); };
+  document.getElementById("lbNext").onclick = (e) => { e.stopPropagation(); showLb(lbIndex + 1); };
+  lb.onclick = (e) => { if (e.target === lb) closeLightbox(); };
+  document.addEventListener("keydown", (e) => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowRight") showLb(lbIndex + 1);
+    if (e.key === "ArrowLeft") showLb(lbIndex - 1);
+  });
 
   // Related products
   document.getElementById("relatedGrid").innerHTML = PRODUCTS.filter(x => x.id !== p.id).slice(0, 3).map(x => `
