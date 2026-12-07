@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roseta | Product Details</title>
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="Roseta logo" class="brand-logo">
+      <span class="brand-txt"><strong>Roseta</strong><small>Natural Scented Candles</small></span>
+    </a>
+    <nav class="main-nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Shop</a>
+      <a href="index.html#about">Our Story</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="cart.html" class="nav-cart">Cart 🛍️ <span class="cart-badge" data-cart-count>0</span></a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#products">Shop</a> / <span id="crumbName">...</span></div>
+
+  <div class="pd-grid" id="productArea"></div>
+
+  <section class="section" style="padding-top: 0;">
+    <h2 class="related-head sec-head" style="margin-bottom: 24px;"><span class="kicker" style="color: var(--gold); font-weight:700;">✨ You may also like</span></h2>
+    <div class="products-grid" id="relatedGrid"></div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <div class="footer-brand">
+      <img src="images/logo.jpg" alt="Roseta">
+      <h4>Roseta</h4>
+      <p>Natural scented candles, handmade with love in Egypt. 🌸</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="index.html#products">Shop</a>
+      <a href="index.html#about">Our Story</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      <a href="https://www.instagram.com/roseta_eg" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@roseta881" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/share/g/1AMXTy5W2g/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© Roseta 2026 — All rights reserved 🌸</div>
+</footer>
+
+<nav class="mobile-bar">
+  <a href="index.html"><span class="mb-ic">🏠</span><span>Home</span></a>
+  <a href="index.html#products"><span class="mb-ic">🕯️</span><span>Shop</span></a>
+  <a href="cart.html"><span class="mb-ic">🛍️</span><span>Cart</span><b data-cart-count>0</b></a>
+</nav>
+
+<script src="js/config.js"></script>
+<script src="js/shipping.js"></script>
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const p = findProduct(params.get("id")) || PRODUCTS[0];
+  document.title = "Roseta | " + p.name;
+  document.getElementById("crumbName").textContent = p.name;
+
+  let selColor = p.colors[0];
+  let selSize = p.sizes[Math.min(1, p.sizes.length - 1)]; // default: Medium
+  let qty = 1;
+  const unitPrice = () => p.price + selSize.delta;
+
+  const area = document.getElementById("productArea");
+  function render() {
+    area.innerHTML = `
+      <div class="pd-img"><img src="${p.image}" alt="${p.name}"></div>
+      <div class="pd-info">
+        <span class="pd-cat">Handmade natural candle 🌿</span>
+        <h1>${p.name}</h1>
+        <p class="pd-short">${p.short}</p>
+        <div class="pd-price" id="pdPrice">${money(unitPrice() * qty)}</div>
+        <div class="pd-deposit-note">💳 Only a ${STORE_CONFIG.depositPercent}% deposit now, the rest in cash on delivery</div>
+
+        <span class="opt-label">Choose a color: <small id="colorVal">${selColor}</small></span>
+        <div class="swatches" id="swatches">
+          ${p.colors.map(c => `<button class="swatch ${c===selColor?'active':''}" data-color="${c}">${c}</button>`).join("")}
+        </div>
+
+        <span class="opt-label">Choose a size:</span>
+        <div class="sizes" id="sizes">
+          ${p.sizes.map(s => `
+            <button class="size-pill ${s.label===selSize.label?'active':''}" data-size="${s.label}">
+              <strong>${s.label}</strong><span>${money(p.price + s.delta)}</span>
+            </button>`).join("")}
+        </div>
+
+        <div class="qty-row">
+          <span class="opt-label" style="margin:0;">Quantity:</span>
+          <div class="qty-stepper">
+            <button id="qMinus" aria-label="Less">−</button>
+            <input id="qInput" value="${qty}" inputmode="numeric" readonly>
+            <button id="qPlus" aria-label="More">+</button>
+          </div>
+        </div>
+
+        <div class="pd-actions">
+          <button class="btn" id="addBtn">Add to Cart 🛍️</button>
+          <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener">Order on WhatsApp 💬</a>
+        </div>
+
+        <div class="pd-acc">
+          <details class="faq" open>
+            <summary>About this candle</summary>
+            <p>${p.desc}</p>
+          </details>
+          <details class="faq">
+            <summary>Candle care 🕯️</summary>
+            <p>On the first burn, let the candle melt all the way to the edges (about two hours) so it does not tunnel. Trim the wick to 5 mm before each use, never burn it for more than 4 hours, and keep it away from children and pets.</p>
+          </details>
+          <details class="faq">
+            <summary>Shipping & payment 🚚</summary>
+            <p>We ship to every governorate in Egypt, within ${STORE_CONFIG.deliveryTime}. At checkout you transfer a ${STORE_CONFIG.depositPercent}% deposit of the product total via InstaPay or mobile wallet, and the rest plus shipping is paid in cash on delivery.</p>
+          </details>
+        </div>
+      </div>`;
+
+    // Wire up events
+    area.querySelectorAll(".swatch").forEach(b => b.onclick = () => { selColor = b.dataset.color; render(); });
+    area.querySelectorAll(".size-pill").forEach(b => b.onclick = () => {
+      selSize = p.sizes.find(s => s.label === b.dataset.size); render();
+    });
+    area.querySelector("#qMinus").onclick = () => { qty = Math.max(1, qty - 1); render(); };
+    area.querySelector("#qPlus").onclick = () => { qty = Math.min(20, qty + 1); render(); };
+    area.querySelector("#waBtn").href = waLink(`Hello Roseta 🌸 I would like to order: ${p.name} — color ${selColor} — size ${selSize.label} — qty ${qty} (${money(unitPrice() * qty)})`);
+    area.querySelector("#addBtn").onclick = () => {
+      addToCart({ id: p.id, name: p.name, color: selColor, size: selSize.label, qty, price: unitPrice(), image: p.image });
+      const btn = area.querySelector("#addBtn");
+      btn.textContent = "✅ Added to cart!";
+      setTimeout(() => { location.href = "cart.html"; }, 650);
+    };
+  }
+  render();
+
+  // Related products
+  document.getElementById("relatedGrid").innerHTML = PRODUCTS.filter(x => x.id !== p.id).slice(0, 3).map(x => `
+    <article class="p-card">
+      <a href="product.html?id=${x.id}" class="p-img"><img src="${x.image}" alt="${x.name}" loading="lazy"></a>
+      <div class="p-body">
+        <h3>${x.name}</h3>
+        <p class="p-short">${x.short}</p>
+        <div class="p-row">
+          <span class="p-price">${money(x.price)}</span>
+          <a class="p-link" href="product.html?id=${x.id}">Order now</a>
+        </div>
+      </div>
+    </article>`).join("");
+</script>
+</body>
+</html>

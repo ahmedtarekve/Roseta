@@ -1,0 +1,32 @@
+// ============================================================
+// Shipping fees per governorate (in EGP) — edit the number next to each governorate
+// ============================================================
+const SHIPPING = [
+  { gov: "Cairo", fee: 60 },
+  { gov: "Giza", fee: 60 },
+  { gov: "Qalyubia", fee: 65 },
+  { gov: "Alexandria", fee: 70 },
+  { gov: "Dakahlia", fee: 80 },
+  { gov: "Sharqia", fee: 80 },
+  { gov: "Gharbia", fee: 80 },
+  { gov: "Monufia", fee: 80 },
+  { gov: "Beheira", fee: 80 },
+  { gov: "Kafr El Sheikh", fee: 85 },
+  { gov: "Damietta", fee: 85 },
+  { gov: "Port Said", fee: 85 },
+  { gov: "Ismailia", fee: 85 },
+  { gov: "Suez", fee: 85 },
+  { gov: "Faiyum", fee: 85 },
+  { gov: "Beni Suef", fee: 85 },
+  { gov: "Minya", fee: 90 },
+  { gov: "Asyut", fee: 95 },
+  { gov: "Sohag", fee: 95 },
+  { gov: "Qena", fee: 100 },
+  { gov: "Luxor", fee: 100 },
+  { gov: "Aswan", fee: 110 },
+  { gov: "Matrouh", fee: 110 },
+  { gov: "Red Sea", fee: 120 },
+  { gov: "New Valley", fee: 120 },
+  { gov: "North Sinai", fee: 120 },
+  { gov: "South Sinai", fee: 120 },
+];

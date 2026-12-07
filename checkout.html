@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roseta | Checkout</title>
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="Roseta logo" class="brand-logo">
+      <span class="brand-txt"><strong>Roseta</strong><small>Natural Scented Candles</small></span>
+    </a>
+    <nav class="main-nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Shop</a>
+      <a href="index.html#about">Our Story</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="cart.html" class="nav-cart">Cart 🛍️ <span class="cart-badge" data-cart-count>0</span></a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-head">
+    <h1>Checkout 🌸</h1>
+    <p>One step left and your candles are on their way.</p>
+  </div>
+  <div id="checkoutArea"></div>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-bottom" style="border:none;">© Roseta 2026 — All rights reserved 🌸</div>
+</footer>
+
+<nav class="mobile-bar">
+  <a href="index.html"><span class="mb-ic">🏠</span><span>Home</span></a>
+  <a href="index.html#products"><span class="mb-ic">🕯️</span><span>Shop</span></a>
+  <a href="cart.html"><span class="mb-ic">🛍️</span><span>Cart</span><b data-cart-count>0</b></a>
+</nav>
+
+<script src="js/config.js"></script>
+<script src="js/shipping.js"></script>
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+<script>
+  const area = document.getElementById("checkoutArea");
+  const cart = getCart();
+
+  if (cart.length === 0) {
+    area.innerHTML = `
+      <div class="empty-state">
+        <div class="big">🕯️</div>
+        <h2>No order yet</h2>
+        <p>Your cart is empty. Pick your first candle and come back here to finish.</p>
+        <a class="btn" href="index.html#products">Shop Candles</a>
+      </div>`;
+  } else {
+
+  let govFee = null;
+  let payMethod = "instapay";
+  const sub = cartSubtotal();
+
+  area.innerHTML = `
+    <div class="co-grid">
+      <form class="co-form" id="coForm" novalidate>
+        <h3>Delivery Details 📦</h3>
+        <p class="form-sub">These details are only used for shipping. We never share them with anyone.</p>
+
+        <div class="field" id="fName">
+          <label>Full name</label>
+          <input id="inName" type="text" placeholder="e.g. Mariam Ahmed" autocomplete="name">
+          <div class="err">Please enter your name.</div>
+        </div>
+
+        <div class="field" id="fPhone">
+          <label>Mobile number <small>(WhatsApp preferred)</small></label>
+          <input id="inPhone" type="tel" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:left;">
+          <div class="err">Enter a valid Egyptian mobile number (11 digits, starts with 01).</div>
+        </div>
+
+        <div class="field" id="fGov">
+          <label>Governorate</label>
+          <select id="inGov">
+            <option value="">— Select your governorate —</option>
+            ${SHIPPING.map(s => `<option value="${s.gov}">${s.gov} (shipping ${s.fee} EGP)</option>`).join("")}
+          </select>
+          <div class="err">Select your governorate so we can calculate shipping.</div>
+        </div>
+
+        <div class="field" id="fAddress">
+          <label>Full address</label>
+          <textarea id="inAddress" rows="3" placeholder="Area, street name, building number, floor, apartment, nearest landmark"></textarea>
+          <div class="err">Enter your full address so the courier can find you easily.</div>
+        </div>
+
+        <div class="field">
+          <label>Notes <small>(optional — e.g. the name for a custom candle, gift wrapping)</small></label>
+          <textarea id="inNotes" rows="2" placeholder="Any details you would like us to know"></textarea>
+        </div>
+
+        <h3 style="margin-top:8px;">Deposit Payment Method 💳</h3>
+        <p class="form-sub">The remaining amount plus shipping is cash on delivery.</p>
+        <div class="pay-methods">
+          <label class="pay-card active" data-pay="instapay">
+            <input type="radio" name="pay" value="instapay" checked>
+            <span><strong>InstaPay</strong><span>Transfer to: <code>${STORE_CONFIG.instapayHandle}</code></span></span>
+          </label>
+          <label class="pay-card" data-pay="wallet">
+            <input type="radio" name="pay" value="wallet">
+            <span><strong>Mobile Wallet</strong><span>Vodafone Cash / Orange Cash / e& Cash to: <code>${STORE_CONFIG.walletNumber}</code></span></span>
+          </label>
+        </div>
+
+        <div class="deposit-box">
+          <h4>Due now: <span class="dep-amount" id="depAmount"></span></h4>
+          <p>Transfer the deposit using the method you picked. After you press "Confirm Order", you will send us the transfer receipt on WhatsApp.</p>
+        </div>
+
+        <button class="btn btn-block" type="submit">Confirm Order 🌸</button>
+        <p class="form-note">By confirming the order you agree to our deposit, exchange and refund policy.</p>
+      </form>
+
+      <div class="summary-card">
+        <h3>Your Order</h3>
+        ${cart.map(i => `
+          <div class="sum-row"><span>${i.name} × ${i.qty}<br><small style="font-size:.78rem;">${i.color} · ${i.size}</small></span><span>${money(i.price * i.qty)}</span></div>`).join("")}
+        <div class="sum-row"><span>Products subtotal</span><span id="sumSub">${money(sub)}</span></div>
+        <div class="sum-row"><span>Shipping</span><span id="sumShip">Select your governorate</span></div>
+        <div class="sum-row total"><span>Total</span><span id="sumTotal">—</span></div>
+        <div class="sum-row deposit"><span>Deposit due now</span><span id="sumDep">${money(depositOf(sub))}</span></div>
+        <div class="sum-row"><span>Rest on delivery</span><span id="sumRest">—</span></div>
+      </div>
+    </div>`;
+
+  const $ = id => document.getElementById(id);
+  function refreshTotals() {
+    const dep = depositOf(sub);
+    $("depAmount").textContent = money(dep);
+    $("sumDep").textContent = money(dep);
+    if (govFee === null) {
+      $("sumShip").textContent = "Select your governorate";
+      $("sumTotal").textContent = "—";
+      $("sumRest").textContent = "—";
+    } else {
+      const total = sub + govFee;
+      $("sumShip").textContent = money(govFee);
+      $("sumTotal").textContent = money(total);
+      $("sumRest").textContent = money(total - dep);
+    }
+  }
+  refreshTotals();
+
+  $("inGov").addEventListener("change", e => {
+    govFee = shippingFor(e.target.value);
+    $("fGov").classList.remove("invalid");
+    refreshTotals();
+  });
+
+  document.querySelectorAll(".pay-card").forEach(c => {
+    c.addEventListener("click", () => {
+      document.querySelectorAll(".pay-card").forEach(x => x.classList.remove("active"));
+      c.classList.add("active");
+      payMethod = c.dataset.pay;
+    });
+  });
+
+  $("coForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    let ok = true;
+    const name = $("inName").value.trim();
+    const phone = $("inPhone").value.trim().replace(/[\s-]/g, "");
+    const gov = $("inGov").value;
+    const address = $("inAddress").value.trim();
+    const notes = $("inNotes").value.trim();
+
+    $("fName").classList.toggle("invalid", !(name.length >= 3)); ok = ok && name.length >= 3;
+    const phoneOk = /^01[0-9]{9}$/.test(phone);
+    $("fPhone").classList.toggle("invalid", !phoneOk); ok = ok && phoneOk;
+    $("fGov").classList.toggle("invalid", !gov); ok = ok && !!gov;
+    $("fAddress").classList.toggle("invalid", !(address.length >= 10)); ok = ok && address.length >= 10;
+    if (!ok) return;
+
+    const dep = depositOf(sub);
+    const order = {
+      id: "RS-" + Date.now().toString(36).toUpperCase().slice(-6),
+      date: new Date().toISOString(),
+      name, phone, gov, address, notes,
+      items: cart,
+      subtotal: sub,
+      shipping: govFee,
+      total: sub + (govFee || 0),
+      deposit: dep,
+      payMethod: payMethod === "instapay" ? "InstaPay" : "Mobile Wallet",
+    };
+    localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+
+    // Optional: email notification via Web3Forms if a key is set
+    if (STORE_CONFIG.web3formsKey) {
+      try {
+        await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            access_key: STORE_CONFIG.web3formsKey,
+            subject: "New order " + order.id + " — Roseta",
+            message: JSON.stringify(order, null, 2),
+          }),
+        });
+      } catch (err) { /* no problem — the order is saved and WhatsApp is the main channel */ }
+    }
+
+    clearCart();
+    location.href = "success.html";
+  });
+  }
+</script>
+</body>
+</html>
