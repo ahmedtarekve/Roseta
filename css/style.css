@@ -333,7 +333,7 @@ details.faq p { color: var(--muted); padding-bottom: 16px; font-size: .96rem; }
 }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--rose-500); background: #fff; }
 .field .err { color: #c0392b; font-size: .8rem; margin-top: 4px; display: none; }
-.field.invalid input, .field.invalid select { border-color: #c0392b; }
+.field.invalid input, .field.invalid select, .field.invalid textarea { border-color: #c0392b; background: #fff8f7; }
 .field.invalid .err { display: block; }
 .pay-methods { display: grid; gap: 10px; margin-block: 8px 18px; }
 .pay-card {
@@ -356,6 +356,12 @@ details.faq p { color: var(--muted); padding-bottom: 16px; font-size: .96rem; }
   padding: 2px 10px; direction: ltr; unicode-bidi: embed; font-weight: 700; color: var(--ink);
 }
 .form-note { font-size: .82rem; color: var(--muted); margin-top: 12px; text-align: center; }
+.form-error {
+  background: #fdecea; border: 1.5px solid #f0b5ac; color: #a5342a; border-radius: 12px;
+  padding: 12px 14px; margin-block: 6px 14px; font-size: .9rem; font-weight: 700; text-align: start;
+}
+.form-error[hidden] { display: none; }
+.form-error a { color: #a5342a; text-decoration: underline; }
 
 /* ---------- صفحة النجاح ---------- */
 .success-wrap { max-width: 640px; margin: 44px auto; }

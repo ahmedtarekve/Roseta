@@ -4,13 +4,32 @@
 const CART_KEY = "roseta_cart_v1";
 const ORDER_KEY = "roseta_last_order";
 
+/* ---------- Safe storage ----------
+   Some browsers block localStorage completely (private mode, "block all
+   cookies", some in-app browsers) and writing to it throws. Reading and
+   writing therefore go through these helpers: localStorage first, then
+   sessionStorage, then memory for this page only. Nothing in the store
+   should ever break because storage is unavailable. */
+const memoryStore = {};
+function storageGet(key) {
+  try { const v = localStorage.getItem(key); if (v !== null) return v; } catch (e) {}
+  try { const v = sessionStorage.getItem(key); if (v !== null) return v; } catch (e) {}
+  return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+}
+function storageSet(key, value) {
+  memoryStore[key] = value;
+  try { localStorage.setItem(key, value); return true; } catch (e) {}
+  try { sessionStorage.setItem(key, value); return true; } catch (e) {}
+  return false;   // storage is blocked: the caller carries the value another way
+}
+
 /* ---------- Cart (saved in the customer's browser) ---------- */
 function getCart() {
-  try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+  try { return JSON.parse(storageGet(CART_KEY)) || []; }
   catch (e) { return []; }
 }
 function saveCart(cart) {
-  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  storageSet(CART_KEY, JSON.stringify(cart));
   updateCartBadge();
 }
 function addToCart(item) {
@@ -32,6 +51,15 @@ function removeItem(index) {
   saveCart(cart);
 }
 function clearCart() { saveCart([]); }
+
+/* ---------- Last order (written by checkout, read by the success page) ---------- */
+function getOrder() {
+  try {
+    const raw = storageGet(ORDER_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return null;
+}
 
 /* ---------- Calculations ---------- */
 function findProduct(id) { return PRODUCTS.find(p => p.id === id); }

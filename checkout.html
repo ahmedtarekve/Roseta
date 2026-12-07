@@ -125,6 +125,7 @@
           <p>Transfer the deposit using the method you picked. After you press "Confirm Order", you will send us the transfer receipt on WhatsApp.</p>
         </div>
 
+        <div class="form-error" id="coFormError" role="alert" hidden></div>
         <button class="btn btn-block" type="submit">Confirm Order 🌸</button>
         <p class="form-note">By confirming the order you agree to our deposit, exchange and refund policy.</p>
       </form>
@@ -173,21 +174,57 @@
     });
   });
 
+  const FIELD_NAMES = {
+    fName: "your full name",
+    fPhone: "your mobile number",
+    fGov: "your governorate",
+    fAddress: "your full address",
+  };
+
+  function showFormError(html) {
+    const box = $("coFormError");
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+
+  // Clear a field's error as soon as the customer fixes it
+  Object.keys(FIELD_NAMES).forEach(id => {
+    const field = $(id);
+    const input = field.querySelector("input, select, textarea");
+    ["input", "change"].forEach(ev => input.addEventListener(ev, () => field.classList.remove("invalid")));
+  });
+
   $("coForm").addEventListener("submit", async e => {
     e.preventDefault();
-    let ok = true;
+    $("coFormError").hidden = true;
+
     const name = $("inName").value.trim();
     const phone = $("inPhone").value.trim().replace(/[\s-]/g, "");
     const gov = $("inGov").value;
     const address = $("inAddress").value.trim();
     const notes = $("inNotes").value.trim();
 
-    $("fName").classList.toggle("invalid", !(name.length >= 3)); ok = ok && name.length >= 3;
     const phoneOk = /^01[0-9]{9}$/.test(phone);
-    $("fPhone").classList.toggle("invalid", !phoneOk); ok = ok && phoneOk;
-    $("fGov").classList.toggle("invalid", !gov); ok = ok && !!gov;
-    $("fAddress").classList.toggle("invalid", !(address.length >= 10)); ok = ok && address.length >= 10;
-    if (!ok) return;
+    const checks = [
+      { id: "fName", ok: name.length >= 3 },
+      { id: "fPhone", ok: phoneOk },
+      { id: "fGov", ok: !!gov },
+      { id: "fAddress", ok: address.length >= 10 },
+    ];
+    checks.forEach(c => $(c.id).classList.toggle("invalid", !c.ok));
+
+    const bad = checks.filter(c => !c.ok);
+    if (bad.length) {
+      // Never fail silently: say what is wrong and take the customer to it
+      showFormError(bad.length === 1
+        ? "Almost there — please check " + FIELD_NAMES[bad[0].id] + " above."
+        : "Almost there — please check the " + bad.length + " highlighted fields above.");
+      const first = $(bad[0].id);
+      first.scrollIntoView({ block: "center", behavior: "smooth" });
+      const input = first.querySelector("input, select, textarea");
+      if (input) setTimeout(() => { try { input.focus({ preventScroll: true }); } catch (err) { input.focus(); } }, 350);
+      return;
+    }
 
     const dep = depositOf(sub);
     const order = {
@@ -201,25 +238,37 @@
       deposit: dep,
       payMethod: payMethod === "instapay" ? "InstaPay" : "Mobile Wallet",
     };
-    localStorage.setItem(ORDER_KEY, JSON.stringify(order));
 
-    // Optional: email notification via Web3Forms if a key is set
-    if (STORE_CONFIG.web3formsKey) {
-      try {
-        await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            access_key: STORE_CONFIG.web3formsKey,
-            subject: "New order " + order.id + " — Roseta",
-            message: JSON.stringify(order, null, 2),
-          }),
-        });
-      } catch (err) { /* no problem — the order is saved and WhatsApp is the main channel */ }
+    try {
+      // Optional: email notification via Web3Forms if a key is set
+      if (STORE_CONFIG.web3formsKey) {
+        try {
+          await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              access_key: STORE_CONFIG.web3formsKey,
+              subject: "New order " + order.id + " — Roseta",
+              message: JSON.stringify(order, null, 2),
+            }),
+          });
+        } catch (err) { /* no problem — the order is saved and WhatsApp is the main channel */ }
+      }
+
+      const json = JSON.stringify(order);
+      const saved = storageSet(ORDER_KEY, json);
+      clearCart();
+      // If the browser blocked storage, carry the order to the next page in the URL
+      location.href = saved ? "success.html" : "success.html#" + encodeURIComponent(json);
+    } catch (err) {
+      // Anything unexpected: never leave the customer with a dead button
+      const waMsg = "Hello Roseta 🌸\nI tried to order on the site but it did not go through.\n" +
+        order.items.map(i => "- " + i.name + " (" + i.color + " / " + i.size + ") × " + i.qty).join("\n") +
+        "\nName: " + name + "\nPhone: " + phone + "\nGovernorate: " + gov + "\nAddress: " + address +
+        (notes ? "\nNotes: " + notes : "");
+      showFormError('Sorry, something went wrong on our side and the order did not go through. Your details are still here — <a href="' +
+        waLink(waMsg) + '" target="_blank" rel="noopener">send them to us on WhatsApp</a> and we will place the order for you.');
     }
-
-    clearCart();
-    location.href = "success.html";
   });
   }
 </script>

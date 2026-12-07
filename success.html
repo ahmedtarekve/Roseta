@@ -49,8 +49,14 @@
 <script src="js/store.js"></script>
 <script>
   const wrap = document.getElementById("wrap");
+  // The URL hash wins: it is only present when storage could not be written,
+  // and then whatever is still in storage is an older order.
   let order = null;
-  try { order = JSON.parse(localStorage.getItem(ORDER_KEY)); } catch (e) {}
+  if (location.hash) {
+    try { order = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+  }
+  if (!order) order = getOrder();
+  if (!order || !order.id || !Array.isArray(order.items)) order = null;
 
   if (!order) {
     wrap.innerHTML = `
@@ -70,7 +76,7 @@
     wrap.innerHTML = `
       <div class="success-card">
         <div class="success-ic">✅</div>
-        <h1>We got your order, ${order.name.split(" ")[0]}!</h1>
+        <h1>We got your order, ${(String(order.name || "").split(" ")[0]) || "friend"}!</h1>
         <p style="color: var(--muted);">One step left and we start preparing your candles.</p>
         <div class="order-id">Order no: ${order.id}</div>
 
